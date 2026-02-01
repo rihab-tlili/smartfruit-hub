@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">SmartFruit Hub</span>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+                    <li><a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <!-- Wishlist -->
+                    <div class="nav-item">
+                        <a href="wishlist.html" class="wishlist-icon">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count" id="headerWishlistCount">0</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Shopping Cart -->
+                    <div class="nav-item">
+                        <a href="cart.html" class="smart-basket" id="smartBasket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span class="basket-count" id="headerCartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+            <li><a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="wishlist.html"><i class="far fa-heart"></i> Wishlist</a></li>
+            <li><a href="#" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Cart Container -->
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1><i class="fas fa-shopping-cart"></i> Your Shopping Cart</h1>
+            <p>Review your items and proceed to checkout</p>
+        </div>
+
+        <div class="cart-wrapper">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+                <div class="cart-items-header">
+                    <h2>Cart Items (<span id="cartItemsCount">0</span>)</h2>
+                    <button class="clear-cart-btn" id="clearCartBtn">
+                        <i class="fas fa-trash"></i> Clear Cart
+                    </button>
+                </div>
+
+                <div id="cartItemsList">
+                    <!-- Cart items will be loaded here -->
+                </div>
+
+                <!-- Empty cart message (hidden by default) -->
+                <div id="emptyCartMessage" class="empty-cart" style="display: none;">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious fruits to your cart!</p>
+                    <a href="products.html" class="continue-shopping">
+                        <i class="fas fa-store"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">$5.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%)</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="promo-code">
+                    <h4><i class="fas fa-tag"></i> Promo Code</h4>
+                    <div class="promo-input-group">
+                        <input type="text" id="promoCode" placeholder="Enter promo code">
+                        <button class="apply-promo-btn" id="applyPromoBtn">Apply</button>
+                    </div>
+                    <p class="promo-hint" style="font-size: 0.9rem; color: #777; margin-top: 5px;">
+                        Try: <strong>FRUIT10</strong> for 10% off
+                    </p>
+                </div>
+
+                <button class="checkout-btn" id="checkoutBtn" disabled>
+                    <i class="fas fa-lock"></i> Proceed to Checkout
+                </button>
+
+                <div class="payment-methods">
+                    <h4><i class="fas fa-shield-alt"></i> Secure Payment</h4>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fab fa-cc-amex" title="American Express"></i>
+                        <i class="fab fa-cc-paypal" title="PayPal"></i>
+                        <i class="fab fa-apple-pay" title="Apple Pay"></i>
+                    </div>
+                </div>
+
+                <div class="security-notice">
+                    <i class="fas fa-lock"></i> Secure SSL Encryption • 256-bit Security
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Navigation -->
+        <div class="cart-navigation">
+            <a href="products.html" class="continue-shopping-btn">
+                <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+            <button class="update-cart-btn" id="updateCartBtn">
+                <i class="fas fa-sync-alt"></i> Update Cart
+            </button>
+        </div>
+
+        <!-- Recommended Products -->
+        <div class="recommended-products" id="recommendedProducts" style="display: none;">
+            <h2>You Might Also Like</h2>
+            <div class="recommended-grid" id="recommendedGrid">
+                <!-- Recommended products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>AI-powered fruit shopping experience</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

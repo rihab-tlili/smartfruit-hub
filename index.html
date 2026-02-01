@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFruit Hub - Intelligent Fruit Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Modern Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo Section -->
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">SmartFruit Hub</span>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <!-- Navigation Links -->
+                <div class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                        <li><a href="products.html"><i class="fas fa-shopping-basket"></i> <span>Shop</span></a></li>
+                        <li><a href="#ai"><i class="fas fa-robot"></i> <span>AI Features</span></a></li>
+                        <li><a href="#recommender"><i class="fas fa-lightbulb"></i> <span>Fruit AI</span></a></li>
+                        <li><a href="#gallery"><i class="fas fa-shopping-basket"></i> <span>Gallery</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-address-card"></i> <span>Contact</span></a></li>
+                    </ul>
+                    
+                    <!-- Navigation Right Section -->
+                    <div class="nav-right">
+                        <!-- Smart Basket -->
+                        <div class="nav-item">
+                            <a href="cart.html" class="smart-basket" id="smartBasket">
+                                <i class="fas fa-shopping-basket"></i>
+                                <span class="basket-count" id="basketCount">0</span>
+                                <div class="ai-indicator"></div>
+                            </a>
+                        </div>
+                        
+                        <!-- User Authentication -->
+                        <div class="nav-item user-auth">
+                            <div class="user-auth-buttons">
+                                <a href="login.html" class="auth-btn login-btn">
+                                    <i class="fas fa-sign-in-alt"></i> <span>Login</span>
+                                </a>
+                                <a href="register.html" class="auth-btn register-btn">
+                                    <i class="fas fa-user-plus"></i> <span>Register</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="products.html"><i class="fas fa-shopping-basket"></i> <span>Shop</span></a></li>
+            <li><a href="#ai"><i class="fas fa-robot"></i> <span>AI Features</span></a></li>
+            <li><a href="#recommender"><i class="fas fa-lightbulb"></i> <span>Fruit AI</span></a></li>
+            <li><a href="#gallery"><i class="fas fa-shopping-basket"></i> <span>Gallery</span></a></li>
+            <li><a href="contact.html"><i class="fas fa-address-card"></i> <span>Contact</span></a></li>
+            <li>
+                <a href="cart.html" class="mobile-basket">
+                    <i class="fas fa-shopping-basket"></i> 
+                    <span>My Cart</span>
+                    <span class="mobile-basket-count">(<span id="mobileBasketCount">0</span>)</span>
+                </a>
+            </li>
+            
+            <!-- Mobile Login/Register Buttons -->
+            <li class="mobile-auth-section">
+                <div class="mobile-auth-buttons">
+                    <a href="login.html" class="auth-btn login-btn mobile-auth-btn">
+                        <i class="fas fa-sign-in-alt"></i> <span>Login</span>
+                    </a>
+                    <a href="register.html" class="auth-btn register-btn mobile-auth-btn">
+                        <i class="fas fa-user-plus"></i> <span>Register</span>
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Intelligent Fruit Shopping with <span>AI-Powered Recommendations</span></h1>
+                <p>Discover the future of fruit shopping with our smart algorithms that learn your preferences and suggest the perfect fruits for you. Fresh, organic, and delivered in eco-friendly brown boxes.</p>
+                <div class="cta-buttons">
+                    <button class="recommend-btn" onclick="scrollToRecommender()">
+                        <i class="fas fa-magic"></i> Get AI Recommendation
+                    </button>
+                    <a href="products.html" class="shop-now-btn">
+                        <i class="fas fa-shopping-basket"></i> Shop Now
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Fresh Fruits Collection" class="fruit-hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section class="ai-section" id="ai">
+        <div class="ai-container">
+            <div class="section-title">
+                <h2>Smart Features</h2>
+            </div>
+            
+            <div class="ai-features">
+                <div class="ai-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Fruit Recommender</h3>
+                    <p>Our intelligent system analyzes your taste preferences and suggests fruits you'll love based on flavor profile, nutritional needs, and seasonal availability.</p>
+                </div>
+                
+                <div class="ai-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Ripeness Predictor</h3>
+                    <p>Advanced algorithms predict the perfect ripeness level for each fruit and notify you when it's at peak flavor for consumption.</p>
+                </div>
+                
+                <div class="ai-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Nutrition Tracker</h3>
+                    <p>Track your nutritional intake from fruits with our smart dashboard that monitors vitamins, minerals, and calories in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Fruit Recommender -->
+    <section class="recommender-section" id="recommender">
+        <div class="recommender-container">
+            <div class="recommender-form">
+                <h2 style="color: var(--dark-gray); margin-bottom: 30px;">AI Fruit Recommender</h2>
+                
+                <div class="form-group">
+                    <label for="sweetness">Sweetness Preference</label>
+                    <input type="range" min="1" max="10" value="5" class="preference-slider" id="sweetness">
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="acidity">Acidity Preference</label>
+                    <input type="range" min="1" max="10" value="5" class="preference-slider" id="acidity">
+                    <div class="slider-labels">
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="texture">Texture Preference</label>
+                    <input type="range" min="1" max="10" value="5" class="preference-slider" id="texture">
+                    <div class="slider-labels">
+                        <span>Soft</span>
+                        <span>Medium</span>
+                        <span>Crisp</span>
+                    </div>
+                </div>
+                
+                <button class="recommend-btn" id="getRecommendation">
+                    <i class="fas fa-brain"></i> Get Smart Recommendation
+                </button>
+            </div>
+            
+            <div class="recommendation-result" id="recommendationResult">
+                <h3 class="result-title">Your AI Recommendation</h3>
+                <p style="text-align: center; color: var(--text-color); margin-bottom: 30px;">Adjust the sliders and click "Get Smart Recommendation" to see what fruits match your taste profile.</p>
+                <div class="recommended-fruit" id="recommendedFruit" style="display: none;">
+                    <div class="fruit-recommendation" id="fruitIcon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="fruit-details">
+                        <h3 id="fruitName">Apple</h3>
+                        <p id="fruitDescription">Based on your preferences, this fruit matches your taste profile with 92% accuracy.</p>
+                        <p id="fruitNutrition"><strong>Nutrition:</strong> High in fiber and Vitamin C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fruit Gallery -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-container">
+            <div class="section-title">
+                <h2>Fresh Fruit Collection</h2>
+            </div>
+            
+            <div class="fruit-filters">
+                <button class="filter-btn active" data-filter="all">All Fruits</button>
+                <button class="filter-btn" data-filter="tropical">Tropical</button>
+                <button class="filter-btn" data-filter="berries">Berries</button>
+                <button class="filter-btn" data-filter="citrus">Citrus</button>
+                <button class="filter-btn" data-filter="seasonal">Seasonal</button>
+            </div>
+            
+            <div class="fruit-gallery" id="fruitGallery">
+                <!-- Fruit cards will be added by JavaScript -->
+            </div>
+            
+            <!-- Add View All Products Button -->
+            <div class="view-all-container">
+                <a href="products.html" class="view-all-btn">
+                    <i class="fas fa-shopping-basket"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="section-title">
+                <h2 style="color: var(--dark-gray);">Contact Information</h2>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-user"></i>
+                    <h3>Name</h3>
+                    <p>Customer Support Team</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>support@smartfruithub.com</p>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone Number</h3>
+                    <p>+1 (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>Intelligent fruit shopping powered by AI. Fresh, organic fruits delivered in eco-friendly brown packaging.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#ai">AI Features</a></li>
+                    <li><a href="#recommender">Fruit AI</a></li>
+                    <li><a href="#gallery">Fruit Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-user" style="margin-right: 10px;"></i> Customer Support Team</li>
+                    <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

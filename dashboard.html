@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Chart.js for statistics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Admin Layout with Sidebar -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-brain"></i> Admin Hub</h2>
+                <p>Dashboard v1.0</p>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="admin-products.html"><i class="fas fa-shopping-basket"></i> Products</a></li>
+                    <li><a href="admin-orders.html"><i class="fas fa-clipboard-list"></i> Orders</a></li>
+                    <li><a href="admin-users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="admin-sales.html"><i class="fas fa-chart-line"></i> Sales Analytics</a></li>
+                    <li><a href="admin-inventory.html"><i class="fas fa-boxes"></i> Inventory</a></li>
+                    <li><a href="admin-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> My Profile</a></li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <div class="profile-avatar-admin" id="adminAvatar">A</div>
+                    <div class="profile-info-admin">
+                        <h4 id="adminSidebarName">Admin</h4>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p id="currentDate">Loading date...</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">3</span>
+                    </button>
+                    
+                    <button class="notification-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="notification-badge" id="messageCount">5</span>
+                    </button>
+                    
+                    <a href="#" id="adminLogoutBtn" class="btn btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card total-orders">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Orders</h3>
+                        <span class="stat-number" id="totalOrdersCount">0</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 12% this month
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card total-products">
+                    <div class="stat-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Products</h3>
+                        <span class="stat-number" id="totalProductsCount">0</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 8% this month
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card total-users">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Users</h3>
+                        <span class="stat-number" id="totalUsersCount">0</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 15% this month
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card total-revenue">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Revenue</h3>
+                        <span class="stat-number" id="totalRevenue">$0</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 22% this month
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card pending-orders">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pending Orders</h3>
+                        <span class="stat-number" id="pendingOrdersCount">0</span>
+                        <span class="stat-change negative">
+                            <i class="fas fa-arrow-down"></i> 3% this week
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="stat-card completed-orders">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Completed Orders</h3>
+                        <span class="stat-number" id="completedOrdersCount">0</span>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> 18% this week
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-line"></i> Revenue Overview</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-pie"></i> Sales by Category</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                <div class="activity-list" id="recentActivityList">
+                    <!-- Activities will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="data-section">
+                <h3>
+                    <i class="fas fa-clipboard-list"></i> Recent Orders
+                    <a href="admin-orders.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </h3>
+                <div class="data-table">
+                    <div class="table-responsive">
+                        <table id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Orders will be loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Products -->
+            <div class="data-section">
+                <h3>
+                    <i class="fas fa-star"></i> Top Selling Products
+                    <a href="admin-products.html" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-eye"></i> View All
+                    </a>
+                </h3>
+                <div class="products-grid-admin" id="topProductsGrid">
+                    <!-- Top products will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-section">
+                <h3>Quick Actions</h3>
+                <div class="actions-grid">
+                    <a href="admin-products.html?action=add" class="action-card">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add New Product</span>
+                    </a>
+                    <a href="admin-products.html" class="action-card">
+                        <i class="fas fa-edit"></i>
+                        <span>Manage Products</span>
+                    </a>
+                    <a href="admin-orders.html" class="action-card">
+                        <i class="fas fa-truck"></i>
+                        <span>Process Orders</span>
+                    </a>
+                    <a href="admin-users.html" class="action-card">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Manage Users</span>
+                    </a>
+                    <a href="admin-sales.html" class="action-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>View Reports</span>
+                    </a>
+                    <a href="admin-inventory.html" class="action-card">
+                        <i class="fas fa-box"></i>
+                        <span>Check Inventory</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    
+    <script>
+        // Update current date
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+            
+            // Update admin name in sidebar
+            const currentUser = window.AuthModule ? window.AuthModule.getCurrentUser() : null;
+            if (currentUser) {
+                document.getElementById('adminSidebarName').textContent = currentUser.firstName || 'Admin';
+                document.getElementById('adminAvatar').textContent = currentUser.firstName ? currentUser.firstName.charAt(0) : 'A';
+            }
+        });
+    </script>
+</body>
+</html>

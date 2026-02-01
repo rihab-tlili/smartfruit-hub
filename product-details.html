@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product-details.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">SmartFruit Hub</span>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <!-- Wishlist -->
+                    <div class="nav-item">
+                        <a href="wishlist.html" class="wishlist-icon">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count" id="headerWishlistCount">0</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Shopping Cart -->
+                    <div class="nav-item">
+                        <a href="cart.html" class="smart-basket" id="smartBasket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span class="basket-count" id="headerCartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="wishlist.html"><i class="far fa-heart"></i> Wishlist</a></li>
+            <li><a href="#" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Product Details Container -->
+    <div class="product-details-container">
+        <!-- Breadcrumb -->
+        <div class="product-breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="products.html">Shop</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="productCategory">Fruits</span>
+            <i class="fas fa-chevron-right"></i>
+            <span id="productName">Loading...</span>
+        </div>
+
+        <div class="product-details-wrapper">
+            <!-- Product Images -->
+            <div class="product-images">
+                <div class="main-image">
+                    <img id="mainProductImage" src="" alt="Product Image">
+                </div>
+                <div class="image-thumbnails" id="imageThumbnails">
+                    <!-- Thumbnails will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-info">
+                <div class="product-header">
+                    <h1 class="product-title" id="productTitle">Loading...</h1>
+                    <span class="product-category" id="productCategoryBadge">Category</span>
+                    <div class="product-rating">
+                        <div class="stars" id="productRating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count" id="ratingCount">(128 reviews)</span>
+                    </div>
+                </div>
+
+                <div class="product-price-section">
+                    <div class="current-price" id="productPrice">$0.00</div>
+                    <div class="price-unit" id="priceUnit">per kg</div>
+                </div>
+
+                <div class="product-description-section">
+                    <h3>Description</h3>
+                    <p id="productDescription">Loading description...</p>
+                </div>
+
+                <div class="product-features">
+                    <h3>Key Features</h3>
+                    <ul class="features-list" id="productFeatures">
+                        <!-- Features will be loaded here -->
+                    </ul>
+                </div>
+
+                <div class="product-actions-section">
+                    <div class="quantity-selector">
+                        <label for="productQuantity">Quantity:</label>
+                        <div class="quantity-control">
+                            <button class="quantity-btn decrease" id="decreaseQty">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="quantity-input" id="productQuantity" value="1" min="1" max="99">
+                            <button class="quantity-btn increase" id="increaseQty">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button class="wishlist-btn" id="wishlistBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="nutrition">Nutrition Info</button>
+                <button class="tab-btn" data-tab="reviews">Customer Reviews</button>
+                <button class="tab-btn" data-tab="shipping">Shipping Info</button>
+            </div>
+
+            <div class="tab-content active" id="nutritionTab">
+                <div class="nutrition-grid" id="nutritionGrid">
+                    <!-- Nutrition info will be loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="reviewsTab">
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+
+            <div class="tab-content" id="shippingTab">
+                <div class="shipping-info-content">
+                    <h3>Shipping Information</h3>
+                    <p>We offer fast and reliable shipping for all our fresh fruits.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-shipping-fast"></i> Free shipping on orders over $50</li>
+                        <li><i class="fas fa-clock"></i> Same-day shipping for orders before 2 PM</li>
+                        <li><i class="fas fa-truck"></i> 1-2 business days delivery</li>
+                        <li><i class="fas fa-box"></i> Eco-friendly packaging</li>
+                        <li><i class="fas fa-temperature-low"></i> Temperature-controlled shipping</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-products">
+            <h2>You May Also Like</h2>
+            <div class="related-grid" id="relatedGrid">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>AI-powered fruit shopping experience</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/product-details.js"></script>
+</body>
+</html>

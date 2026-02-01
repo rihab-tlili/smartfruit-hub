@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">SmartFruit Hub</span>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <!-- Wishlist -->
+                    <div class="nav-item">
+                        <a href="wishlist.html" class="wishlist-icon">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count" id="headerWishlistCount">0</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Shopping Cart -->
+                    <div class="nav-item">
+                        <a href="cart.html" class="smart-basket" id="smartBasket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span class="basket-count" id="headerCartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="wishlist.html"><i class="far fa-heart"></i> Wishlist</a></li>
+            <li><a href="#" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Checkout Container -->
+    <div class="cart-container">
+        <!-- Checkout Steps -->
+        <div class="checkout-steps">
+            <div class="checkout-step active">
+                <div class="step-number">1</div>
+                <div class="step-label">Information</div>
+            </div>
+            <div class="checkout-step">
+                <div class="step-number">2</div>
+                <div class="step-label">Shipping</div>
+            </div>
+            <div class="checkout-step">
+                <div class="step-number">3</div>
+                <div class="step-label">Payment</div>
+            </div>
+            <div class="checkout-step">
+                <div class="step-number">4</div>
+                <div class="step-label">Review</div>
+            </div>
+        </div>
+
+        <div class="cart-wrapper">
+            <!-- Left Column: Forms -->
+            <div class="checkout-forms">
+                <!-- Contact Information -->
+                <div class="checkout-form-section active" id="contactSection">
+                    <h3><i class="fas fa-user"></i> Contact Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="checkout-form-section" id="shippingSection" style="display: none;">
+                    <h3><i class="fas fa-shipping-fast"></i> Shipping Address</h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="address">Street Address *</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State/Province *</label>
+                            <select id="state" required>
+                                <option value="">Select State</option>
+                                <option value="CA">California</option>
+                                <option value="NY">New York</option>
+                                <option value="TX">Texas</option>
+                                <option value="FL">Florida</option>
+                                <option value="IL">Illinois</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code *</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <select id="country" required>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                            </select>
+                        </div>
+                        <div class="save-info full-width">
+                            <input type="checkbox" id="saveAddress">
+                            <label for="saveAddress">Save this address for future orders</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="checkout-form-section" id="paymentSection" style="display: none;">
+                    <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                    
+                    <div class="payment-method">
+                        <div class="payment-option selected" data-method="card">
+                            <input type="radio" name="paymentMethod" id="cardPayment" checked>
+                            <i class="fas fa-credit-card payment-icon"></i>
+                            <div>
+                                <label for="cardPayment" style="cursor: pointer; font-weight: 600;">Credit/Debit Card</label>
+                                <div class="card-logos">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <i class="fab fa-cc-amex"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-details active" id="cardDetails">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="cardNumber">Card Number *</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="form-group">
+                                    <label for="expiry">Expiry Date *</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV *</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="cardName">Name on Card *</label>
+                                    <input type="text" id="cardName">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method">
+                        <div class="payment-option" data-method="paypal">
+                            <input type="radio" name="paymentMethod" id="paypalPayment">
+                            <i class="fab fa-paypal payment-icon"></i>
+                            <div>
+                                <label for="paypalPayment" style="cursor: pointer; font-weight: 600;">PayPal</label>
+                                <p style="font-size: 0.9rem; color: #777; margin-top: 5px;">Secure payment with PayPal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-details" id="paypalDetails">
+                            <p style="color: #777;">You will be redirected to PayPal to complete your payment securely.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Review -->
+                <div class="checkout-form-section" id="reviewSection" style="display: none;">
+                    <h3><i class="fas fa-clipboard-check"></i> Order Review</h3>
+                    
+                    <div id="orderReviewItems">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="reviewSubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span id="reviewShipping">$5.99</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (10%)</span>
+                            <span id="reviewTax">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="reviewTotal">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-agreement" style="margin-top: 30px;">
+                        <input type="checkbox" id="orderTerms" required>
+                        <label for="orderTerms">I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and confirm that all information provided is accurate.</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+                
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summarySubtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="summaryShipping">$5.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%)</span>
+                        <span id="summaryTax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="summaryTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="shipping-info">
+                    <h4><i class="fas fa-truck"></i> Shipping Info</h4>
+                    <p id="shippingEstimate">Standard shipping: 3-5 business days</p>
+                    <p id="shippingAddress">Address will be shown after input</p>
+                </div>
+
+                <div class="need-help">
+                    <h4><i class="fas fa-question-circle"></i> Need Help?</h4>
+                    <p>Contact us: support@smartfruithub.com</p>
+                    <p>Call: +1 (555) 123-4567</p>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="checkout-navigation" style="margin-top: 30px;">
+                    <button class="auth-submit-btn" id="nextBtn" style="width: 100%;">
+                        Continue to Shipping <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="continue-shopping-btn" id="backBtn" style="width: 100%; margin-top: 10px; display: none;">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Actions -->
+        <div class="checkout-actions" id="finalActions" style="display: none;">
+            <a href="cart.html" class="back-to-cart-btn">
+                <i class="fas fa-shopping-cart"></i> Back to Cart
+            </a>
+            <button class="place-order-btn" id="placeOrderBtn">
+                <i class="fas fa-check-circle"></i> Place Order
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>AI-powered fruit shopping experience</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

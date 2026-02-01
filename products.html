@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Fresh Fruits - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span class="logo-text">SmartFruit Hub</span>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html" class="active"><i class="fas fa-shopping-basket"></i> Shop</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <!-- Search (Mobile) -->
+                    <div class="search-mobile">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    
+                    <!-- Wishlist -->
+                    <div class="nav-item">
+                        <a href="#" id="wishlistBtn" class="wishlist-icon">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count" id="headerWishlistCount">0</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Shopping Basket -->
+                    <div class="nav-item">
+                        <a href="cart.html" class="smart-basket" id="smartBasket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span class="basket-count" id="basketCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html" class="active"><i class="fas fa-shopping-basket"></i> Shop</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <main class="products-page">
+        <div class="products-container">
+            <!-- Header -->
+            <div class="products-header">
+                <h1>Fresh Fruits Collection</h1>
+                <div class="products-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search fruits...">
+                        <button type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="sort-box">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="default">Sort by: Default</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-header">
+                    <h3>Filter Products</h3>
+                    <button class="clear-filters" id="clearFilters">
+                        <i class="fas fa-times"></i> Clear All
+                    </button>
+                </div>
+                
+                <div class="filter-grid">
+                    <!-- Categories -->
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <div class="filter-tags">
+                            <span class="filter-tag category-tag active" data-category="all">All Fruits</span>
+                            <span class="filter-tag category-tag" data-category="tropical">Tropical</span>
+                            <span class="filter-tag category-tag" data-category="berries">Berries</span>
+                            <span class="filter-tag category-tag" data-category="citrus">Citrus</span>
+                            <span class="filter-tag category-tag" data-category="seasonal">Seasonal</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-slider">
+                            <input type="range" id="priceRange" min="0" max="100" value="100" step="1">
+                            <div class="price-label">
+                                <span>Max: $<span id="priceValue">100</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="filter-group">
+                        <h4>Products Found</h4>
+                        <div class="stats">
+                            <p><span id="productsCount">0</span> products available</p>
+                            <p><span id="wishlistCount">0</span> in your wishlist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No fruits found</h3>
+                <p>Try adjusting your search or filter to find what you're looking for.</p>
+                <button class="clear-filters" id="clearFilters2">
+                    <i class="fas fa-times"></i> Clear All Filters
+                </button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be loaded by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>AI-powered fruit shopping experience. Fresh, organic fruits delivered in eco-friendly packaging.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Fruit Street, Fresh City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    
+    <script>
+        // Additional mobile menu handling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear filters button 2
+            const clearFilters2 = document.getElementById('clearFilters2');
+            if (clearFilters2) {
+                clearFilters2.addEventListener('click', function() {
+                    ProductsModule.clearFilters();
+                });
+            }
+            
+            // Mobile search toggle
+            const searchMobile = document.querySelector('.search-mobile');
+            const searchBox = document.querySelector('.search-box');
+            
+            if (searchMobile && searchBox) {
+                searchMobile.addEventListener('click', function() {
+                    searchBox.style.display = searchBox.style.display === 'none' ? 'block' : 'none';
+                    if (searchBox.style.display === 'block') {
+                        document.getElementById('searchInput').focus();
+                    }
+                });
+            }
+            
+            // Initialize cart count
+            if (typeof SmartFruitApp !== 'undefined' && SmartFruitApp.updateBasketDisplay) {
+              SmartFruitApp.updateBasketDisplay();
+              }
+        });
+    </script>
+</body>
+</html>

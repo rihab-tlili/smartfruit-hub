@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - SmartFruit Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">SmartFruit Hub</span>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+                    <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                    <li><a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+                
+                <div class="nav-right">
+                    <!-- Wishlist -->
+                    <div class="nav-item">
+                        <a href="wishlist.html" class="wishlist-icon">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count" id="headerWishlistCount">0</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Shopping Cart -->
+                    <div class="nav-item">
+                        <a href="cart.html" class="smart-basket" id="smartBasket">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span class="basket-count" id="headerCartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <h3>SmartFruit Hub</h3>
+            <button class="mobile-close-btn" id="mobileCloseBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="products.html"><i class="fas fa-store"></i> Shop</a></li>
+            <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+            <li><a href="profile.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="wishlist.html"><i class="far fa-heart"></i> Wishlist</a></li>
+            <li id="adminDashboardLinkMobile" style="display: none;">
+                <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            </li>
+            <li><a href="#" id="mobileLogoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+            <p>Manage your account, orders, and preferences</p>
+        </div>
+
+        <div class="profile-wrapper">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-info">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="profileName">Loading...</h3>
+                    <p id="profileEmail">Loading...</p>
+                    <span class="profile-role" id="profileRole">User</span>
+                </div>
+
+                <nav class="profile-nav">
+                    <ul>
+                        <li><a href="#profile" class="active" data-section="profile">
+                            <i class="fas fa-user-edit"></i> Profile Information
+                        </a></li>
+                        <li><a href="#orders" data-section="orders">
+                            <i class="fas fa-shopping-bag"></i> My Orders
+                        </a></li>
+                        <li><a href="#wishlist" data-section="wishlist">
+                            <i class="far fa-heart"></i> Wishlist
+                        </a></li>
+                        <li><a href="#settings" data-section="settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </a></li>
+                        <li id="adminDashboardLinkSidebar" style="display: none;">
+                            <a href="dashboard.html">
+                                <i class="fas fa-chart-line"></i> Admin Dashboard
+                            </a>
+                        </li>
+                        <li><a href="#logout" id="profileLogoutBtn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <div class="profile-stats">
+                    <h4>Account Stats</h4>
+                    <div class="stat-item">
+                        <span>Total Orders</span>
+                        <span class="stat-value" id="totalOrders">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Wishlist Items</span>
+                        <span class="stat-value" id="wishlistCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Member Since</span>
+                        <span class="stat-value" id="memberSince">2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- Profile Information Section -->
+                <div class="profile-section active" id="profileSection">
+                    <h2>Profile Information</h2>
+                    <form class="profile-form" id="profileForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="editFirstName">First Name</label>
+                                <input type="text" id="editFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editLastName">Last Name</label>
+                                <input type="text" id="editLastName" name="lastName" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="editEmail">Email Address</label>
+                                <input type="email" id="editEmail" name="email" required disabled>
+                                <small style="color: #777; font-size: 0.9rem;">Email cannot be changed</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="editPhone">Phone Number</label>
+                                <input type="tel" id="editPhone" name="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="editRole">Account Type</label>
+                                <select id="editRole" name="role" disabled>
+                                    <option value="user">Regular User</option>
+                                    <option value="admin">Administrator</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button type="submit" class="save-btn">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <button type="button" class="cancel-btn" id="cancelEdit">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- My Orders Section -->
+                <div class="profile-section" id="ordersSection">
+                    <h2>My Orders</h2>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                        <div class="empty-state" style="text-align: center; padding: 40px 20px;">
+                            <i class="fas fa-shopping-bag" style="font-size: 3rem; color: #FFD700; margin-bottom: 20px;"></i>
+                            <h3>No Orders Yet</h3>
+                            <p>Start shopping to see your orders here!</p>
+                            <a href="products.html" class="continue-shopping-btn" style="display: inline-flex; margin-top: 20px;">
+                                <i class="fas fa-store"></i> Start Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wishlist Section -->
+                <div class="profile-section" id="wishlistSection">
+                    <h2>My Wishlist</h2>
+                    <div class="wishlist-grid" id="wishlistGrid">
+                        <!-- Wishlist items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="profile-section" id="settingsSection">
+                    <h2>Account Settings</h2>
+                    
+                    <div class="settings-group">
+                        <h3>Notification Preferences</h3>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <strong>Email Notifications</strong>
+                                <span>Receive updates about your orders and promotions</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <strong>SMS Notifications</strong>
+                                <span>Get order updates via text message</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="smsNotifications">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Privacy & Security</h3>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <strong>Two-Factor Authentication</strong>
+                                <span>Add an extra layer of security to your account</span>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="twoFactorAuth">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="save-btn" id="saveSettings">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>SmartFruit Hub</h3>
+                <p>AI-powered fruit shopping experience</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> support@smartfruithub.com</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 SmartFruit Hub. All rights reserved. | AI-Powered Fruit Marketplace</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
